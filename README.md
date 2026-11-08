@@ -103,7 +103,51 @@ The built-in Skill bundle enables AI agents such as GitHub Copilot, Claude, and 
 
 ### Install openapi-skills Pro
 
-Download the installer for your operating system from [https://app.lemonsqueezy.com/my-orders](https://app.lemonsqueezy.com/my-orders), run it, and enter your license key when prompted. The installer configures the `openapi-skills` command and PATH.
+Download the release package for your operating system from [your Lemon Squeezy orders](https://app.lemonsqueezy.com/my-orders). Extract it using the instructions below, then follow **INSTALL.txt** in the release directory to install and enter your license key. The installer configures the `openapi-skills` command and PATH.
+
+#### Extract the Package
+
+Extract the archive and open the extracted release directory. Then open **INSTALL.txt** and continue with the installation.
+
+##### Linux/macOS
+
+```bash
+tar -xzf openapi-skills-pro-linux-*.tar.gz
+# OR
+tar -xzf openapi-skills-pro-macos-*.tar.gz
+
+cd openapi-skills-pro-*-release
+```
+
+##### Windows
+
+- Right-click the ZIP file and select **Extract All...**
+- Open the extracted **openapi-skills-pro-windows-release** directory
+
+Or in PowerShell:
+
+```powershell
+Expand-Archive -LiteralPath .\openapi-skills-pro-win-x64.zip -DestinationPath .
+Set-Location .\openapi-skills-pro-windows-release
+```
+
+**Next:** Open **INSTALL.txt** in the release directory and follow the installation instructions.
+
+At the end of installation, you’ll be prompted for your license key. Enter it to activate the CLI. If you prefer to activate later, you can do so from the installed CLI. For non-interactive activation, set `OPENAPISKILLSPRO__LICENSE_KEY` before running `openapi-skills activate`:
+
+```powershell
+$env:OPENAPISKILLSPRO__LICENSE_KEY = "your-license-key"
+openapi-skills activate
+```
+
+On macOS or Linux, use `export OPENAPISKILLSPRO__LICENSE_KEY="your-license-key"` before running the activation command. The CLI also accepts the key directly with `--key` or from a file with `--license-file`:
+
+```bash
+openapi-skills activate --key YOUR_LICENSE_KEY
+openapi-skills activate --license-file ./license-key.txt
+```
+
+These are options for the installed CLI's `activate` command, not options for the platform setup installer. The setup installer prompts for a key during installation.
 
 ### Install the Skill
 
@@ -155,15 +199,66 @@ openapi-skills compare --surface --api petstore --api petstore-v2
 openapi-skills compare --api petstore --api petstore-v2
 openapi-skills compare --api petstore addPet --api petstore-v2 addPetV2
 openapi-skills compare --api petstore --api petstore-v2 --op addPet
+openapi-skills compare --api petstore --op getPetById --response
+```
+
+For response comparison, run a successful request first so the operation's
+response artifact is available. Use `get-operation --response` to inspect that
+saved artifact. It stores the response body under `body` and HTTP metadata under
+`transport`. The compare command compares the body shape with the operation's
+response schema:
+
+```bash
+openapi-skills request getPetById --api petstore
+openapi-skills get-operation getPetById --api petstore --response
+openapi-skills compare --api petstore --op getPetById --response
+```
+
+You can supply a complete response envelope inline instead. New envelopes use
+`transport.status`; legacy envelopes with top-level `status` remain supported.
+If the response input appears before `--op`, the directional diff is reversed;
+the response schema defines the baseline shape when `--op` comes first.
+
+```bash
+openapi-skills compare --api petstore --op getPetById --response '{"body":{"id":88},"transport":{"status":200,"statusText":"OK"}}'
+openapi-skills compare --api petstore --response '<base64url-json>' --response-encoded --op getPetById
 ```
 
 ### Prepare and execute a request manually
 
+Use `--force-request` to regenerate the request artifact from the cached
+operation schema without refreshing that schema. Use `--force` to refresh both
+the operation schema and request artifact.
+
+For simple edits, use `--patch-*` to set, append to, or delete existing request
+paths. Typed flags are available for numbers and booleans; append one value at a
+time by repeating the flag. For more advanced JSON updates, use
+`--update-request`, `--update-request-encoded`, or `--update-request-file`
+instead. Use the file option when shell quoting is unreliable. Choose exactly
+one patching mode per command.
+
 ```bash
-openapi-skills request addPet --api petstore --force --update-request '{"body.id":1,"body.name":"Fluffy"}'
+openapi-skills request addPet --api petstore --force --patch-set-num body.id=1 --patch-set body.name=Fluffy
 ```
 
-You can also edit the request artifact directly for an operation, then run `openapi-skills request` again without `--force`. The response is saved in the same folder as the request:
+Use `--update-request` when you need a JSON update such as:
+
+```bash
+openapi-skills request addPet --api petstore --force --update-request '{"body.id":1,"body.name":"Fluffy","body.status":""}' --omit-empty
+```
+
+For the same update from a JSON file, use:
+
+```bash
+openapi-skills request addPet --api petstore --force --update-request-file ./patch.json
+```
+
+The file contains the same flattened dot-notation JSON object accepted by
+`--update-request`.
+
+`--omit-empty` removes values that are exactly `""` only when the schema confirms that the field is optional. In this example, the optional empty `status` is omitted after the request updates are applied. Required fields are kept; `null`, `0`, `false`, empty arrays, and empty objects are preserved. If schema composition makes optionality unclear, the value is left unchanged. The cleaned request artifact is saved. Without `--omit-empty`, request behavior is unchanged. Use it for a single-operation request; multi-operation prepare-only requests do not support it.
+
+To intentionally remove a specific field, use `"__delete__"` as that field's value with a JSON update option. You can also edit the request artifact directly for an operation, then run `openapi-skills request` again without `--force`. The response is saved in the same folder as the request:
 
 ```text
 .openapi-skills/
@@ -234,9 +329,11 @@ All from **one sentence**.
 
 ### Example questions you can ask the Skill if you feel stuck
 
-You can always ask the skill question to progress in your work. For example:
- - `/openapi-skills what can you do?`
- - `/openapi-skills how do I add an auth token to a live request?`
+To trigger the appropriate skill, invoke /openapi-skills or /openapi-skills-annotator once per session. After that, use natural-language prompts without repeating the slash command.
+
+You can ask the active skill a question to progress in your work. For example:
+ - `/openapi-skills What can you do?`
+ - `How do I add an auth token to a live request?`
 
 #### Examples for the `openapi-skills-annotator` skill (`--skills-annotator`)
 
@@ -245,11 +342,11 @@ After generating and validating the baseline schema, you can also ask the skill 
 
 | Natural language request | What the skill does |
 |--------------------------|---------------------|
-| "/openapi-skills-annotator My API is defined in source code, but I don't have an OpenAPI file. Document its handlers using OpenAPI 3.1." | Creates API documentation from the API handlers and asks about details it cannot determine. |
-| "/openapi-skills-annotator I changed my API handlers. Update the OpenAPI file and check that it's valid." | Updates the source annotations, generates the schema, and validates it. |
-| "/openapi-skills-annotator Update the API docs to match the latest API handlers, and summarize what changed." | Refreshes the generated API reference files and reports API changes. |
-| "/openapi-skills-annotator Review the generated OpenAPI schema for strong, evidence-backed candidates for reusable components." | Identifies repeated or clearly named structures worth sharing, while keeping one-off schemas inline and preserving the contract. |
-| "/openapi-skills-annotator Create a browsable HTML reference from my finished OpenAPI file." | Passes the completed schema to `openapi-skills` to generate API documentation. |
+| "My API is defined in source code, but I don't have an OpenAPI file. Document its handlers using OpenAPI 3.1." | Creates API documentation from the API handlers and asks about details it cannot determine. |
+| "I changed my API handlers. Update the OpenAPI file and check that it's valid." | Updates the source annotations, generates the schema, and validates it. |
+| "Update the API docs to match the latest API handlers, and summarize what changed." | Refreshes the generated API reference files and reports API changes. |
+| "Review the generated OpenAPI schema for strong, evidence-backed candidates for reusable components." | Identifies repeated or clearly named structures worth sharing, while keeping one-off schemas inline and preserving the contract. |
+| "Create a browsable HTML reference from my finished OpenAPI file." | Passes the completed schema to `openapi-skills` to generate API documentation. |
 
 ---
 
@@ -257,7 +354,14 @@ After generating and validating the baseline schema, you can also ask the skill 
 
 ### 1. Install openapi-skills Pro
 
-Download the platform installer from [your orders](https://app.lemonsqueezy.com/my-orders). The installer requests elevation for a system-wide installation and continues with a per-user installation if elevation is declined. Enter your license key when prompted.
+Download the platform installer from [your orders](https://app.lemonsqueezy.com/my-orders). The installer requests elevation for a system-wide installation and continues with a per-user installation if elevation is declined. Enter your license key when prompted, or choose to activate later and use the installed CLI:
+
+```bash
+openapi-skills activate --key YOUR_LICENSE_KEY
+openapi-skills activate --license-file ./license-key.txt
+```
+
+You can also set `OPENAPISKILLSPRO__LICENSE_KEY` and run `openapi-skills activate` for non-interactive activation. These CLI options apply to manual activation after installation; the setup installer has its own prompts and options.
 
 ### Install the Skill
 
@@ -310,8 +414,22 @@ openapi-skills compare --surface --api petstore --api petstore-v2
 ### 4. Build and execute a request
 
 ```bash
-openapi-skills request addPet --api petstore --force --update-request '{"body.id":1,"body.name":"Fluffy"}'
+openapi-skills request addPet --api petstore --force --update-request '{"body.id":1,"body.name":"Fluffy","body.status":""}' --omit-empty
 ```
+
+`--omit-empty` drops the optional empty `status` value according to the operation schema while preserving required fields.
+
+The CLI automatically saves response cookies and sends cookies whose domain, path,
+Secure setting, and expiry match the outgoing request URL. This is URL-scoped,
+not operation-semantics-aware. Use `--no-cookie-jar` to skip both loading/sending
+cookies and saving cookies from that request's response. Inspect applicable
+cookies with `get-env --api petstore --cookie-for <operationId>`; `--cookies`
+shows cookie scope metadata without values. Use `set-env --api petstore
+--clear-cookies` to clear the API's saved cookie jar.
+
+Response artifacts include transport status and received `Set-Cookie` values;
+treat those values as secrets. Add `--verbose-transport` to include the headers
+passed to fetch in the response metadata, with sensitive header values redacted.
 
 ### 5. Compare two versions of the same API schema
 
@@ -339,6 +457,7 @@ Optionally, in Agent mode, invoke the Skill with `/openapi-skill`, then describe
 | Natural language request | CLI/Skill executed |
 |--------------------------|--------------------|
 | "Make a live request to addPet with name Fluffy." | Postman‑like API call via `request --update-request` |
+| "Send addPet without optional fields that are empty strings." | Single-operation request with `request --omit-empty`; schema-required fields are preserved |
 | "Show me the first POST operation." | Explore endpoints via `list` |
 | "Describe the addPet operation." | Operation breakdown via `describe` |
 | "Validate this API schema." | Schema validation via `generate --validate` |
