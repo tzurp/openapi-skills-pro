@@ -1,103 +1,62 @@
 ﻿
-# openapi-skills Pro
-**OpenAPI & GraphQL CLI** - powered by [Bedekbyte](https://www.bedekbyte.com).  
- Explore APIs, generate artifacts, validate schemas, compare API versions, and enable AI agent workflows.
+# OpenAPI Skills Pro
 
-openapi-skills-pro is a cross-platform CLI for OpenAPI and GraphQL workflows. It supports schema exploration, local mock servers, interactive HTML API documentation, schema comparison, code-first OpenAPI generation, validation, and AI agent automation.
+### Build the schema. Trust the schema. Run your API workflows from the schema.
 
-<!-- [![GitHub stars](https://img.shields.io/github/stars/tzurp/openapi-skills-pro?style=flat)](https://github.com/tzurp/openapi-skills-pro/stargazers) -->
-[![GitHub issues](https://img.shields.io/github/issues/tzurp/openapi-skills-pro?style=flat)](https://github.com/tzurp/openapi-skills-pro/issues)
+OpenAPI Skills Pro is a self-contained OpenAPI and GraphQL CLI that extends the schema-centered workflow with code-first OpenAPI generation, schema and response validation, version comparison, local mock servers, and interactive HTML documentation. Its Skill bundle gives compatible agents the same schema-backed workflows developers use. The Annotator Skill helps teams move from API code to an OpenAPI contract; schema-first teams can validate, compare, document, and mock from that contract.
+
+Like the Free version, Pro lets you prepare and send live API requests from OpenAPI schemas without maintaining Postman collections or code. With the Skill enabled, agents can also generate client code, tests, and other artifacts from the same schema.
+
+**Status:** Actively maintained · **License:** Commercial ([license agreement](./LICENSE))
+
+[View plans and purchase](https://openapi-skills.lemonsqueezy.com) · [Download installer](https://app.lemonsqueezy.com/my-orders)
+
 ![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/tzurp/images/refs/heads/main/openapi-skills-pro-stripe.jpg">
-</p>
 
-### Work with OpenAPI and GraphQL from your terminal, or let AI agents use the built-in Skills bundle to explore APIs, prepare requests, validate schemas, and generate code and tests. openapi-skills Pro brings the v2 toolkit together in a commercial, self-contained CLI for Windows, macOS, and Linux.
+![OpenAPI Skills Pro](https://raw.githubusercontent.com/tzurp/images/refs/heads/main/openapi-skills-pro-stripe.jpg)
 
-## Quick Links
+## Who is Pro for?
 
-- [Install openapi-skills Pro](#install-openapi-skills-pro)
-- [Quick start](#quick-start)
-- [Run a local mock server](#run-a-local-mock-server)
-- [Compare API schemas](#5-compare-two-versions-of-the-same-api-schema)
-- [Generate HTML API docs](#generate-api-docs)
-- [AI agent integration](#ai-agent-integration)
+- **Code-first developers:** use the Annotator Skill and `generate-openapi` to build an OpenAPI contract from API handlers.
+- **Teams maintaining a contract:** validate schemas and responses, compare versions, and review potential breaking changes.
+- **Teams building integrations:** generate local mock servers and interactive HTML documentation from schema artifacts.
 
-## What openapi-skills Pro adds
+## Why upgrade?
 
-The core free CLI provides the foundational API exploration workflow. openapi-skills Pro builds on that foundation with the following v2 capabilities:
+- **Create the missing contract:** annotate API handlers and generate an OpenAPI document from code-first projects.
+- **Work with OpenAPI 3.1:** Pro supports OpenAPI 2.0, 3.0, and 3.1 schemas.
+- **Check changes against the contract:** validate schemas and responses, then compare API versions to review contract changes and breaking-change findings.
+- **Put the contract to work:** generate interactive docs and mock APIs, and let agents use the same schema-centered CLI workflows.
 
-- OpenAPI 2.0, 3.0, and 3.1 support with an extensible parser architecture designed to accommodate future specification versions.
-- Mock server: Spin up realistic mock APIs directly from your OpenAPI schema for rapid prototyping and testing.
-- HTML schema export: Generate a beautiful, interactive HTML documentation view of your API schema that you can share or host.
-- Schema version comparison: Compare two versions of the same API schema operation by operation, see exactly what changed, and detect breaking changes with precision.
-- Code-first OpenAPI bootstrap: Create OpenAPI annotations from API handlers across languages and frameworks and generate a usable OpenAPI document directly with the CLI.
-- Performance and UX improvements: Faster commands, clearer errors, and smoother workflows across the CLI.
+## From code-first to a schema-centered API
 
-With Skills enabled, AI agents such as Copilot, Claude, and Cursor can explore your API, prepare and execute live requests, validate schemas, and generate client code, tests, and workflows from natural-language instructions.
+The `openapi-skills-annotator` Skill helps developers add OpenAPI annotations to existing API handlers. The CLI can then generate an OpenAPI document from those annotations. That document becomes the contract for schema exploration, validation, version comparison, documentation, mock servers, and agent workflows—the Annotator Skill is the bridge from source code to that shared schema-centered workflow.
 
 ## Get openapi-skills Pro
-
-**Purchase:** [https://openapi-skills.lemonsqueezy.com](https://openapi-skills.lemonsqueezy.com)
-
-**Installer download:** [https://app.lemonsqueezy.com/my-orders](https://app.lemonsqueezy.com/my-orders)
 
 openapi-skills Pro is distributed as a self-contained installer. The installer attempts a system installation, and falls back to a per-user install if elevation is declined or unavailable. The installer prompts for your license key. The license file stays in your user profile.
 
 These platforms are supported: Windows x64, macOS x64, macOS arm64 and Linux x64. 
 
->💡 **Code-first bootstrap tip:** If your project is still code-first and doesn’t yet have an OpenAPI schema, install the optional `openapi-skills-annotator` skill to annotate source code, then run `openapi-skills generate-openapi` to write the OpenAPI document.
+After installation, verify that the CLI is available:
+
+```bash
+openapi-skills --help
+```
+
+>💡 **Code-first bootstrap tip:** If your project is still code-first and doesn’t yet have an OpenAPI schema, install the `openapi-skills-annotator` skill to annotate source code, then run `openapi-skills generate-openapi` to write the OpenAPI document.
 
 
-## Overview — OpenAPI & GraphQL CLI
+## Pro capabilities
 
-openapi-skills Pro is a command-line toolkit for exploring OpenAPI and GraphQL schemas, preparing and executing API requests, validating schemas and responses, generating API artifacts and documentation, and comparing API versions.
-
-## Why openapi-skills Pro
-
-Working with API schemas can be slow and error‑prone. `openapi-skills` provides:
-
-- A consistent way to explore any API  
-- Automatic artifact generation  
-- Request templates you can execute immediately  
-- Built‑in validation tools  
-- Optional AI integration for natural-language workflows  
-
-## Manual CLI + AI Skills
-
-openapi-skills Pro works as a traditional CLI. Explore endpoints, inspect schemas, prepare requests, and execute live API calls directly from the terminal.
-
-Enable the optional Skill bundle, and AI agents (Copilot, Claude, Cursor, etc.) can operate the CLI for you: exploring operations, preparing and executing requests, validating schemas, and even generating client code, tests, and multi-step workflows from natural language.
-
-## AI Agent Integration
-
-The built-in Skill bundle enables AI agents such as GitHub Copilot, Claude, and Cursor to use the openapi-skills CLI through natural-language instructions. Agents can:
-
-- Explore OpenAPI and GraphQL schemas and find operations
-- Prepare and execute live API requests
-- Validate schemas and API responses
-- Generate client code and tests
-- Build multi-step API workflows
-- Start a local mock server and send requests to it
-
-## Features
-
-- Explore operations by method, path, tag, or keyword  
-- Describe endpoints with full request/response details  
-- Compare two versions of the same API schema or selected operations with automatic artifact extraction
-- Prepare and execute live API requests (Postman‑like, no code needed)  
-- Parse OpenAPI 2.0, 3.0, and 3.1 schemas, plus GraphQL schemas  
-- Generate artifacts (`endpoints.json`, `schemas/`)
-- Work with multiple API schemas simultaneously (stored under: .openapi-skills/<apiName>/ directory)
-- Validate schemas and API responses  
-- Build multi-step scenarios  
-- Run a local mock server from generated artifacts; use it through the CLI or any HTTP client  
-- AI Skills bundle for agent-driven workflows (code, tests, clients, docs)
-
-## Workflow
-
-**parse → index → understand → execute → validate → generate code/tests (via agent)**
+- OpenAPI 2.0, 3.0, and 3.1 support.
+- Mock server: run a local mock API from generated schema artifacts.
+- HTML schema export: generate interactive HTML documentation to share or host.
+- Schema version comparison: compare API schemas operation by operation and review changes.
+- Code-first OpenAPI bootstrap: generate OpenAPI annotations from API handlers and produce an OpenAPI document.
+- Schema and response validation, request workflows, and agent workflows.
+- Self-contained CLI installers for Windows, macOS, and Linux.
 
 ## Quick start
 
@@ -151,14 +110,15 @@ These are options for the installed CLI's `activate` command, not options for th
 
 ### Install the Skill
 
-If your project has no OpenAPI schema yet, install the optional annotator skill with `--skills-annotator`:
+Install the main skill with `--skills`. If your project has no OpenAPI schema yet, install the Annotator Skill too with `--skills-annotator`:
 
 ```bash
 openapi-skills install --skills
-openapi-skills install --skills-annotator
 openapi-skills install --skills --skills-annotator
+openapi-skills install --skills --global
+openapi-skills install --skills --skills-annotator --global
 ```
-Select your preferred path from  the menu and confirm
+Choose a supported skill location in the prompt: `.cursor/skills/`, `.agent/skills/`, `.claude/skills/`, `.github/skills/`, or a custom path.
 
 ### Generate OpenAPI from annotations
 
@@ -177,7 +137,7 @@ openapi-skills generate-openapi --apis "src/routes/**/*.ts" --out docs/api/gener
 ### Generate artifacts from a schema
 
 ```bash
-openapi-skills generate https://petstore.swagger.io/v2/swagger.json --base-url=https://petstore.swagger.io/v2
+openapi-skills generate https://petstore.swagger.io/v2/swagger.json --base-url=https://petstore.swagger.io/v2 --rename petstore
 ```
 
 This creates:
@@ -187,6 +147,17 @@ This creates:
   petstore/
     endpoints.json
     schemas/
+```
+
+For single-API commands such as `list`, `request`, `get-env`, `set-env`, and
+`mock-server`, `--api` may be omitted when exactly one API is installed. If no
+API is available, generate one first. If multiple APIs are installed, the CLI
+lists their names and asks you to pass `--api <apiName>`.
+
+### Validate the schema
+
+```bash
+openapi-skills generate --validate https://petstore.swagger.io/v2/swagger.json
 ```
 
 ### Explore the API manually
@@ -203,7 +174,7 @@ openapi-skills compare --api petstore --op getPetById --response
 ```
 
 For response comparison, run a successful request first so the operation's
-response artifact is available. Use `get-operation --response` to inspect that
+response artifact is available (you can use the built-in local mock server if no server is available to you; see below). Use `get-operation --response` to inspect that
 saved artifact. It stores the response body under `body` and HTTP metadata under
 `transport`. The compare command compares the body shape with the operation's
 response schema:
@@ -258,14 +229,18 @@ The file contains the same flattened dot-notation JSON object accepted by
 
 `--omit-empty` removes values that are exactly `""` only when the schema confirms that the field is optional. In this example, the optional empty `status` is omitted after the request updates are applied. Required fields are kept; `null`, `0`, `false`, empty arrays, and empty objects are preserved. If schema composition makes optionality unclear, the value is left unchanged. The cleaned request artifact is saved. Without `--omit-empty`, request behavior is unchanged. Use it for a single-operation request; multi-operation prepare-only requests do not support it.
 
-To intentionally remove a specific field, use `"__delete__"` as that field's value with a JSON update option. You can also edit the request artifact directly for an operation, then run `openapi-skills request` again without `--force`. The response is saved in the same folder as the request:
+To intentionally remove a specific field, use `"__delete__"` as that field's value with a JSON update option.
+> 💡 **Tip**
+>
+> **You can also edit the request artifact directly for an operation, then run `openapi-skills request` again without `--force`**.
+The response is saved in the same folder as the request:
 
 ```text
 .openapi-skills/
 └── petstore/
     └── schemas/
         └── getPetById/
-            ├── request.json   ⟵ Edit this request
+            ├── request.json   ⟵ 💡Edit this request
             └── response.json  ⟵ Response is saved here
 ```
 
@@ -307,15 +282,15 @@ Use `--dark` for the dark theme, `--open` to launch the browser, and `--no-serve
 
 ---
 
-## ⚡ One‑line agent command
+## Example agent request
 
-Once the Skills bundle is installed, the entire Quick start can be replaced with a single natural-language instruction:
+With the Skill bundle installed, try the following prompt in Agent mode:
 
+```text
+/openapi-skills make live request to addPet with name "Fluffy" using the schema https://petstore.swagger.io/v2/swagger.json and base url https://petstore.swagger.io/v2. Show me the response.
 ```
-In Agent mode write: /openapi-skill make live request to addPet with name "Fluffy" using the schema https://petstore.swagger.io/v2/swagger.json and base url https://petstore.swagger.io/v2
-```
 
-The agent will:
+The agent can:
 
 - Parse the schema  
 - Generate artifacts  
@@ -323,9 +298,7 @@ The agent will:
 - Prepare the request  
 - Set `"name": "Fluffy"`  
 - Execute it live  
-- Show the response  
-
-All from **one sentence**.
+- Show the response.
 
 ### Example questions you can ask the Skill if you feel stuck
 
@@ -350,113 +323,13 @@ After generating and validating the baseline schema, you can also ask the skill 
 
 ---
 
-## 5‑minute tutorial
-
-### 1. Install openapi-skills Pro
-
-Download the platform installer from [your orders](https://app.lemonsqueezy.com/my-orders). The installer requests elevation for a system-wide installation and continues with a per-user installation if elevation is declined. Enter your license key when prompted, or choose to activate later and use the installed CLI:
-
-```bash
-openapi-skills activate --key YOUR_LICENSE_KEY
-openapi-skills activate --license-file ./license-key.txt
-```
-
-You can also set `OPENAPISKILLSPRO__LICENSE_KEY` and run `openapi-skills activate` for non-interactive activation. These CLI options apply to manual activation after installation; the setup installer has its own prompts and options.
-
-### Install the Skill
-
-If your project has no OpenAPI schema yet, prefer the openapi-skills-annotator skill with `--skills-annotator`:
-
-```bash
-# Local install (default)
-openapi-skills install --skills
-```
-```bash
-# Global install (user home)
-openapi-skills install --skills --global
-```
-```bash
-# openapi-skills-annotator skill bundle
-openapi-skills install --skills-annotator
-openapi-skills install --skills-annotator --global
-```
-
-During installation, the CLI shows a small menu where you choose the Skill’s location:
-
-- `.cursor/skills/`
-- `.agent/skills/`
-- `.claude/skills/`
-- `.github/skills/`
-- `other` (custom path)
-
-Select your preferred path and confirm — that’s it.
-
-> **💡 Note:**
->
-> Installing the skill bundle allows AI agents to understand your API structure and execute CLI commands automatically.  
-> See the section on [AI agent capabilities](#ai-agent-capabilities-some-examples).
-
-
-### 2. Parse a public API and set its base URL
-
-```bash
-openapi-skills generate https://petstore.swagger.io/v2/swagger.json --base-url=https://petstore.swagger.io/v2 --rename petstore-v2
-```
-
-### 3. Explore operations
-
-```bash
-openapi-skills list --api petstore --method POST --index 0
-openapi-skills describe addPet --api petstore
-openapi-skills compare --surface --api petstore --api petstore-v2
-```
-
-### 4. Build and execute a request
-
-```bash
-openapi-skills request addPet --api petstore --force --update-request '{"body.id":1,"body.name":"Fluffy","body.status":""}' --omit-empty
-```
-
-`--omit-empty` drops the optional empty `status` value according to the operation schema while preserving required fields.
-
-The CLI automatically saves response cookies and sends cookies whose domain, path,
-Secure setting, and expiry match the outgoing request URL. This is URL-scoped,
-not operation-semantics-aware. Use `--no-cookie-jar` to skip both loading/sending
-cookies and saving cookies from that request's response. Inspect applicable
-cookies with `get-env --api petstore --cookie-for <operationId>`; `--cookies`
-shows cookie scope metadata without values. Use `set-env --api petstore
---clear-cookies` to clear the API's saved cookie jar.
-
-Response artifacts include transport status and received `Set-Cookie` values;
-treat those values as secrets. Add `--verbose-transport` to include the headers
-passed to fetch in the response metadata, with sensitive header values redacted.
-
-### 5. Compare two versions of the same API schema
-
-```bash
-openapi-skills compare --api petstore --api petstore-v2
-openapi-skills compare --surface --api petstore --api petstore-v2
-openapi-skills compare --api petstore addPet --api petstore-v2 addPetV2
-openapi-skills compare --surface --json --api petstore --api petstore-v2
-openapi-skills compare --api petstore --api petstore-v2 --json > comparison.json
-```
-
-The two `--api` values should identify two versions of the same API schema, for example `petstore-v1` and `petstore-v2`. Compare automatically extracts missing `endpoints.json` and operation schema artifacts before diffing, so you do not need to run `describe` or `request` first.
-With only two `--api` flags, compare first reports the operation-surface diff and then compares schemas for every operation ID common to both versions. The structured JSON result is written to stdout; `--json` suppresses the colored human summary on stderr, and shell redirection can save the JSON to a file. In an interactive terminal, compare highlights conservative breaking-change findings.
-
-### 6. Validate the schema
-
-```bash
-openapi-skills generate https://petstore.swagger.io/v2/swagger.json --validate
-```
-
 ## Examples of what AI agents can do when the Skill is enabled
 
-Optionally, in Agent mode, invoke the Skill with `/openapi-skill`, then describe what you want in natural language:
+In Agent mode, invoke the Skill with `/openapi-skills`, then describe what you want in natural language:
 
 | Natural language request | CLI/Skill executed |
 |--------------------------|--------------------|
-| "Make a live request to addPet with name Fluffy." | Postman‑like API call via `request --update-request` |
+| "Make a live request to addPet with name Fluffy." | Live API call via `request --update-request` |
 | "Send addPet without optional fields that are empty strings." | Single-operation request with `request --omit-empty`; schema-required fields are preserved |
 | "Show me the first POST operation." | Explore endpoints via `list` |
 | "Describe the addPet operation." | Operation breakdown via `describe` |
