@@ -359,6 +359,12 @@ A short video clip demonstrating the CLI in action is available here:
 
 [https://github.com/tzurp/openapi-skills-cli/releases#release-video](https://github.com/tzurp/openapi-skills-cli/releases#release-video)
 
+## Subscription Management
+
+Manage your subscription using the customer portal link included in your purchase confirmation email.
+
+If you no longer have the email, contact support at support@bedekbyte.com.
+
 ## Support
 
 If you run into issues or have questions:
