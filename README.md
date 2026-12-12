@@ -9,7 +9,7 @@ Like the Free version, Pro lets you prepare and send live API requests from Open
 
 **Status:** Actively maintained · **License:** Commercial ([license agreement](./LICENSE))
 
-[View plans and purchase](https://openapi-skills.lemonsqueezy.com) · [Download installer](https://app.lemonsqueezy.com/my-orders)
+[View plans and purchase](https://www.bedekbyte.com/store/) · [Download installer](INSTALL.md)
 
 ![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 
@@ -359,12 +359,18 @@ A short video clip demonstrating the CLI in action is available here:
 
 [https://github.com/tzurp/openapi-skills-cli/releases#release-video](https://github.com/tzurp/openapi-skills-cli/releases#release-video)
 
+## Subscription Management
+
+Manage your subscription using the customer portal link included in your purchase confirmation email.
+
+If you no longer have the email, click [here](https://customer-portal.paddle.com/cpl_01m88mvksvpf18dgj4h7b29h96) or contact support at support@bedekbyte.com.
+
 ## Support
 
 If you run into issues or have questions:
 
 - Report bugs or request features via GitHub Issues: [https://github.com/tzurp/openapi-skills-pro/issues](https://github.com/tzurp/openapi-skills-pro/issues)
-- General questions can be sent directly to: [bedekbyte@outlook.com](mailto:bedekbyte@outlook.com)
+- General questions can be sent directly to: [support@bedekbyte.com](mailto:support@bedekbyte.com)
 - Check CLI help for up-to-date usage:
   ```bash
   openapi-skills --help
