@@ -363,7 +363,7 @@ A short video clip demonstrating the CLI in action is available here:
 
 Manage your subscription using the customer portal link included in your purchase confirmation email.
 
-If you no longer have the email, contact support at support@bedekbyte.com.
+If you no longer have the email, click [here](https://customer-portal.paddle.com/cpl_01m88mvksvpf18dgj4h7b29h96) or contact support at support@bedekbyte.com.
 
 ## Support
 
