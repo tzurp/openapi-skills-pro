@@ -1,4 +1,4 @@
-# OPENAPI SKILLS PRO
+# Install and Activate OpenAPI Skills Pro
 
 Thank you for purchasing **OpenAPI Skills Pro** and supporting the project.
 
@@ -6,7 +6,7 @@ Thank you for purchasing **OpenAPI Skills Pro** and supporting the project.
 >
 > **[⬇️ Download OpenAPI Skills Pro](https://github.com/tzurp/openapi-skills-pro/releases/latest)**
 
-## Getting Started
+## How to Install
 
 1. Download the package for your operating system.
 2. Extract the package.
@@ -15,7 +15,9 @@ Thank you for purchasing **OpenAPI Skills Pro** and supporting the project.
 
 ---
 
-## Linux (x64)
+## How to Extract
+
+### Linux (x64)
 
 Extract the package and enter the extracted directory:
 
@@ -34,7 +36,7 @@ and follow the installation instructions.
 
 ---
 
-## macOS (Apple Silicon arm64)
+### macOS (Apple Silicon arm64)
 
 Extract the package and enter the extracted directory:
 
@@ -53,15 +55,15 @@ and follow the installation instructions.
 
 ---
 
-## Windows (x64)
+### Windows (x64)
 
-### Option 1: File Explorer
+#### Option 1: File Explorer
 
 1. Right-click `openapi-skills-pro-win-x64.zip`.
 2. Select **Extract All...**
 3. Open the extracted `openapi-skills-pro-windows-release` folder.
 
-### Option 2: PowerShell
+#### Option 2: PowerShell
 
 ```powershell
 Expand-Archive -LiteralPath .\openapi-skills-pro-win-x64.zip -DestinationPath .
@@ -77,6 +79,42 @@ INSTALL.txt
 and follow the installation instructions.
 
 ---
+
+## License Activation
+
+The installer prompts for your license key during installation.
+
+If you prefer to activate later, you can activate the installed CLI manually.
+
+### Activate with a License Key
+
+```bash
+openapi-skills activate --key YOUR_LICENSE_KEY
+```
+
+### Activate from a File
+
+```bash
+openapi-skills activate --license-file ./license-key.txt
+```
+
+### Activate Using an Environment Variable
+
+**Windows PowerShell:**
+
+```powershell
+$env:OPENAPISKILLSPRO__LICENSE_KEY = "your-license-key"
+openapi-skills activate
+```
+
+**Linux / macOS:**
+
+```bash
+export OPENAPISKILLSPRO__LICENSE_KEY="your-license-key"
+openapi-skills activate
+```
+
+These activation options apply to the installed CLI, not to the platform installer.
 
 ## Need Help?
 
