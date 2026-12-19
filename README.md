@@ -3,9 +3,13 @@
 
 ### Build the schema. Trust the schema. Run your API workflows from the schema.
 
-OpenAPI Skills Pro is a self-contained OpenAPI and GraphQL CLI that extends the schema-centered workflow with code-first OpenAPI generation, schema and response validation, version comparison, local mock servers, and interactive HTML documentation. Its Skill bundle gives compatible agents the same schema-backed workflows developers use. The Annotator Skill helps teams move from API code to an OpenAPI contract; schema-first teams can validate, compare, document, and mock from that contract.
+OpenAPI Skills Pro extends the deterministic, schema-centered CLI used by developers and AI agents with advanced tools for building, testing, validating, documenting, and using APIs.
 
-Like the Free version, Pro lets you prepare and send live API requests from OpenAPI schemas without maintaining Postman collections or code. With the Skill enabled, agents can also generate client code, tests, and other artifacts from the same schema.
+Generate OpenAPI contracts from existing source code, validate schemas and API responses, detect changes between API versions, run local mock servers, and create interactive HTML documentation.
+
+Like the Free version, Pro lets you explore APIs, prepare and execute live requests directly from OpenAPI schemas without maintaining Postman collections or writing request-handling code. With the Skill bundle enabled, AI agents can also generate client code, tests, documentation, and other artifacts from the same contract.
+
+**One API contract. One CLI. Advanced workflows for developers and AI agents.**
 
 **Status:** Actively maintained · **License:** Commercial ([license agreement](./LICENSE))
 
@@ -16,11 +20,31 @@ Like the Free version, Pro lets you prepare and send live API requests from Open
 
 ![OpenAPI Skills Pro](https://raw.githubusercontent.com/tzurp/images/refs/heads/main/openapi-skills-pro-stripe.jpg)
 
-## Who is Pro for?
+## Who Is Pro For?
 
-- **Code-first developers:** use the Annotator Skill and `generate-openapi` to build an OpenAPI contract from API handlers.
-- **Teams maintaining a contract:** validate schemas and responses, compare versions, and review potential breaking changes.
-- **Teams building integrations:** generate local mock servers and interactive HTML documentation from schema artifacts.
+- **Code-first developers:** Turn existing API handlers into OpenAPI contracts with the Annotator Skill and code-first generation.
+- **API maintainers:** Validate contracts, compare versions, and identify potential breaking changes before they affect integrations.
+- **API testers & QA engineers:** Execute live requests, validate API responses against OpenAPI schemas, and generate automated API tests, including Playwright API tests, for CI/CD pipelines.
+- **Integration developers:** Work with local mock APIs and interactive documentation while building and testing integrations.
+- **AI-assisted development teams:** Use schema-backed CLI workflows for API exploration, testing, documentation, and automation.
+
+## Two Skills. One Schema-Centered Workflow.
+
+### `openapi-skills`
+
+For projects that already have OpenAPI or GraphQL schemas.
+
+Explore operations, prepare and execute live requests, validate contracts, and generate code, tests, and documentation through schema-backed CLI workflows.
+
+### `openapi-skills-annotator`
+
+For projects that have API source code but no OpenAPI contract yet.
+
+The Annotator Skill helps AI agents annotate existing API handlers. The `generate-openapi` CLI command then produces the OpenAPI specification that powers the rest of the workflow.
+
+**Already have a schema? Start with `openapi-skills`.**
+
+**Starting from source code? Start with `openapi-skills-annotator`.**
 
 ## Why upgrade?
 
@@ -29,26 +53,24 @@ Like the Free version, Pro lets you prepare and send live API requests from Open
 - **Check changes against the contract:** validate schemas and responses, then compare API versions to review contract changes and breaking-change findings.
 - **Put the contract to work:** generate interactive docs and mock APIs, and let agents use the same schema-centered CLI workflows.
 
-## From code-first to a schema-centered API
+## From Existing API Code to an OpenAPI Contract
 
-The `openapi-skills-annotator` Skill helps developers add OpenAPI annotations to existing API handlers. The CLI can then generate an OpenAPI document from those annotations. That document becomes the contract for schema exploration, validation, version comparison, documentation, mock servers, and agent workflows—the Annotator Skill is the bridge from source code to that shared schema-centered workflow.
+Already have an API but no OpenAPI specification?
 
-## Get openapi-skills Pro
+Start with your existing API handlers. Use the `openapi-skills-annotator` Skill and the `generate-openapi` CLI command to establish an OpenAPI contract.
 
-openapi-skills Pro is distributed as a self-contained installer. The installer attempts a system installation, and falls back to a per-user install if elevation is declined or unavailable. The installer prompts for your license key. The license file stays in your user profile.
+Once generated, put that contract to work:
 
-These platforms are supported: Windows x64, macOS x64, macOS arm64 and Linux x64. 
+- Explore and test API operations
+- Validate schemas and API responses
+- Detect changes between API versions
+- Generate interactive HTML documentation
+- Run local mock servers
+- Build automated API tests and integrations
 
-After installation, verify that the CLI is available:
+**Start with code. Generate the contract. Put it to work.**
 
-```bash
-openapi-skills --help
-```
-
->💡 **Code-first bootstrap tip:** If your project is still code-first and doesn’t yet have an OpenAPI schema, install the `openapi-skills-annotator` skill to annotate source code, then run `openapi-skills generate-openapi` to write the OpenAPI document.
-
-
-## Pro capabilities
+## Pro Capabilities at a Glance
 
 - OpenAPI 2.0, 3.0, and 3.1 support.
 - Mock server: run a local mock API from generated schema artifacts.
@@ -58,60 +80,42 @@ openapi-skills --help
 - Schema and response validation, request workflows, and agent workflows.
 - Self-contained CLI installers for Windows, macOS, and Linux.
 
-## Quick start
+## Quick Start
 
-### Install openapi-skills Pro
+### See Pro in Action
 
-Download the release package for your operating system from [your Lemon Squeezy orders](https://app.lemonsqueezy.com/my-orders). Extract it using the instructions below, then follow **INSTALL.txt** in the release directory to install and enter your license key. The installer configures the `openapi-skills` command and PATH.
-
-#### Extract the Package
-
-Extract the archive and open the extracted release directory. Then open **INSTALL.txt** and continue with the installation.
-
-##### Linux/macOS
+After installation, Pro adds code-first contract generation, local mock APIs,
+schema comparison, and interactive documentation to the shared schema-centered
+workflow:
 
 ```bash
-tar -xzf openapi-skills-pro-linux-*.tar.gz
-# OR
-tar -xzf openapi-skills-pro-macos-*.tar.gz
+# Generate an OpenAPI contract from source code
+openapi-skills generate-openapi --apis "src/routes/**/*.ts" --out docs/api/generated/openapi.json --openapi-version 3.1.0
 
-cd openapi-skills-pro-*-release
+# Run a local mock server
+openapi-skills mock-server --api petstore
+
+# Compare API versions
+openapi-skills compare --surface --api petstore --api petstore-v2
+
+# Generate interactive API documentation
+openapi-skills docs main-schema/openapi.json --out docs/
 ```
 
-##### Windows
+These examples assume the relevant source files, generated artifacts, or
+schemas are available. The detailed workflows below explain how to prepare
+those inputs and use each command.
 
-- Right-click the ZIP file and select **Extract All...**
-- Open the extracted **openapi-skills-pro-windows-release** directory
+### Install and Activate OpenAPI Skills Pro
 
-Or in PowerShell:
+Download the release package for your operating system and follow the installation and license activation instructions in the [Installation Guide](INSTALL.md).
 
-```powershell
-Expand-Archive -LiteralPath .\openapi-skills-pro-win-x64.zip -DestinationPath .
-Set-Location .\openapi-skills-pro-windows-release
-```
-
-**Next:** Open **INSTALL.txt** in the release directory and follow the installation instructions.
-
-At the end of installation, you’ll be prompted for your license key. Enter it to activate the CLI. If you prefer to activate later, you can do so from the installed CLI. For non-interactive activation, set `OPENAPISKILLSPRO__LICENSE_KEY` before running `openapi-skills activate`:
-
-```powershell
-$env:OPENAPISKILLSPRO__LICENSE_KEY = "your-license-key"
-openapi-skills activate
-```
-
-On macOS or Linux, use `export OPENAPISKILLSPRO__LICENSE_KEY="your-license-key"` before running the activation command. The CLI also accepts the key directly with `--key` or from a file with `--license-file`:
-
-```bash
-openapi-skills activate --key YOUR_LICENSE_KEY
-openapi-skills activate --license-file ./license-key.txt
-```
-
-These are options for the installed CLI's `activate` command, not options for the platform setup installer. The setup installer prompts for a key during installation.
 
 ### Install the Skill
 
 Install the main skill with `--skills`. If your project has no OpenAPI schema yet, install the Annotator Skill too with `--skills-annotator`:
 
+Choose the command that matches your workflow:
 ```bash
 openapi-skills install --skills
 openapi-skills install --skills --skills-annotator
@@ -230,18 +234,19 @@ The file contains the same flattened dot-notation JSON object accepted by
 `--omit-empty` removes values that are exactly `""` only when the schema confirms that the field is optional. In this example, the optional empty `status` is omitted after the request updates are applied. Required fields are kept; `null`, `0`, `false`, empty arrays, and empty objects are preserved. If schema composition makes optionality unclear, the value is left unchanged. The cleaned request artifact is saved. Without `--omit-empty`, request behavior is unchanged. Use it for a single-operation request; multi-operation prepare-only requests do not support it.
 
 To intentionally remove a specific field, use `"__delete__"` as that field's value with a JSON update option.
-> 💡 **Tip**
+> **💡Tip for human users**
 >
-> **You can also edit the request artifact directly for an operation, then run `openapi-skills request` again without `--force`**.
-The response is saved in the same folder as the request:
+> Human users may edit request artifacts directly when needed and rerun requests without `--force`.
+>
+> AI agents must manage request artifacts exclusively through CLI commands.
 
 ```text
 .openapi-skills/
 └── petstore/
     └── schemas/
         └── getPetById/
-            ├── request.json   ⟵ 💡Edit this request
-            └── response.json  ⟵ Response is saved here
+            ├── request.json   ⟵ CLI-managed; human-editable
+            └── response.json  ⟵ Saved API response
 ```
 
 ### Run a local mock server
@@ -384,7 +389,7 @@ If you run into issues or have questions:
 ## Links
 
 - Free openapi-skills CLI: [openapi-skills-cli](https://github.com/tzurp/openapi-skills-cli)
-- Publisher website: [Bedekbyte](https://bedekbyte.com)
+- Publisher: [Bedekbyte](https://bedekbyte.com)
 
 ## Keywords
 
