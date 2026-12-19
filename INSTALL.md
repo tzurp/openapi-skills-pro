@@ -103,14 +103,14 @@ openapi-skills activate --license-file ./license-key.txt
 **Windows PowerShell:**
 
 ```powershell
-$env:OPENAPISKILLSPRO__LICENSE_KEY = "your-license-key"
+$env:OPENAPISKILLSPRO__TRANSACTION_ID = "your-transactionId-key"
 openapi-skills activate
 ```
 
 **Linux / macOS:**
 
 ```bash
-export OPENAPISKILLSPRO__LICENSE_KEY="your-license-key"
+export OPENAPISKILLSPRO__TRANSACTION_ID="your-transactionId-key"
 openapi-skills activate
 ```
 
