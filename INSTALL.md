@@ -82,6 +82,8 @@ and follow the installation instructions.
 
 ## License Activation
 
+Your transaction ID serves as your license key.
+
 The installer prompts for your license key during installation.
 
 If you prefer to activate later, you can activate the installed CLI manually.
